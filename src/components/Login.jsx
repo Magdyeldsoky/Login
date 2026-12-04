@@ -1,47 +1,41 @@
 import { useState } from "react";
-import "./logine.css";
-import { FaFacebook } from "react-icons/fa";
-import { FaTwitter } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa";
-import { FaGoogle } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
+import { FaFacebook, FaTwitter, FaLinkedin, FaGoogle, FaGithub } from "react-icons/fa";
+import "./login.css";
+
+const providers = [
+  { name: "Facebook", icon: <FaFacebook /> },
+  { name: "Twitter", icon: <FaTwitter /> },
+  { name: "LinkedIn", icon: <FaLinkedin /> },
+  { name: "Google", icon: <FaGoogle /> },
+  { name: "GitHub", icon: <FaGithub /> },
+];
 
 const SSOButtons = () => (
   <div className="sso">
-    <a href="#" className="fa-brands fa-facebook">
-      <FaFacebook />
-    </a>
-    <a href="#" className="fa-brands fa-twitter">
-      <FaTwitter />
-    </a>
-    <a href="#" className="fa-brands fa-linkedin">
-      <FaLinkedin />
-    </a>
-    <a href="#" className="fa-brands fa-google">
-      <FaGoogle />
-    </a>
-    <a href="#" className="fa-brands fa-github">
-      <FaGithub />
-    </a>
+    {providers.map(({ name, icon }) => (
+      <a key={name} href="#" aria-label={`Continue with ${name}`}>
+        {icon}
+      </a>
+    ))}
   </div>
 );
 
 const Hero = ({ type, active, title, text, buttonText, onClick }) => (
-  <div className={`hero ${type} ${active ? "active" : ""}`}>
+  <div className={`hero ${type} ${active ? "active" : ""}`} aria-hidden={!active}>
     <h2>{title}</h2>
     <p>{text}</p>
-    <button type="button" onClick={onClick}>
+    <button type="button" onClick={onClick} tabIndex={active ? 0 : -1}>
       {buttonText}
     </button>
   </div>
 );
 
 const AuthForm = ({ type, active, title, children }) => (
-  <div className={`form ${type} ${active ? "active" : ""}`}>
+  <div className={`form ${type} ${active ? "active" : ""}`} aria-hidden={!active}>
     <h2>{title}</h2>
     <SSOButtons />
     <p>Or use your email address</p>
-    <form>{children}</form>
+    <form onSubmit={(e) => e.preventDefault()}>{children}</form>
   </div>
 );
 
@@ -66,10 +60,10 @@ export const Login3 = () => {
         />
 
         <AuthForm type="signup" active={isSignup} title="Create Account">
-          <input type="text" placeholder="Username" />
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
-          <button>SIGN UP</button>
+          <input type="text" placeholder="Username" aria-label="Username" autoComplete="username" />
+          <input type="email" placeholder="Email" aria-label="Email" autoComplete="email" />
+          <input type="password" placeholder="Password" aria-label="Password" autoComplete="new-password" />
+          <button type="submit">SIGN UP</button>
         </AuthForm>
 
         <Hero
@@ -82,10 +76,10 @@ export const Login3 = () => {
         />
 
         <AuthForm type="signin" active={!isSignup} title="Sign In">
-          <input type="text" placeholder="Email / Username" />
-          <input type="password" placeholder="Password" />
+          <input type="text" placeholder="Email / Username" aria-label="Email or username" autoComplete="username" />
+          <input type="password" placeholder="Password" aria-label="Password" autoComplete="current-password" />
           <a href="#">Forgot password?</a>
-          <button>SIGN IN</button>
+          <button type="submit">SIGN IN</button>
         </AuthForm>
       </div>
     </section>

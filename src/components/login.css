@@ -2,23 +2,28 @@
 .page.login-3-page {
   --gradient: linear-gradient(-35deg, #8d00ff, #365fe7);
   --muted: #8d889d;
-  background: #1e1b2b;
+  background:
+    radial-gradient(45% 45% at 20% 15%, rgb(141 0 255 / 28%), transparent),
+    radial-gradient(45% 45% at 85% 90%, rgb(54 95 231 / 30%), transparent),
+    #1e1b2b;
   color: #f9f9f9;
-  height: 100vh;
+  min-height: 100vh;
   display: grid;
   place-items: center;
+  padding: 24px 0;
   overflow: hidden;
-  font-family: "Euclid Circular B", sans-serif;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
 .login-3 .card {
   position: relative;
   overflow: hidden;
-  width: 660px;
-  height: 440px;
-  border-radius: 16px;
+  width: 720px;
+  height: 480px;
+  border-radius: 20px;
   background: #141317;
-  box-shadow: 0 12px 80px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgb(255 255 255 / 8%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 120px rgb(141 0 255 / 15%);
 }
 
 .login-3 .card-bg {
@@ -110,6 +115,7 @@
   color: inherit;
   width: 100%;
 }
+.login-3 .form input:focus { outline: 2px solid #8d00ff; outline-offset: 0; }
 .login-3 .form input::placeholder { color: #8d889d; }
 .login-3 .form button {
   border: 0;
@@ -120,7 +126,15 @@
   width: 160px;
   margin-top: 10px;
   background: var(--gradient);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+.login-3 .form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(141 0 255 / 40%); }
+.login-3 .form button:focus-visible,
+.login-3 .hero button:focus-visible,
+.login-3 .sso a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* SSO Buttons */
 .login-3 .sso {
@@ -137,7 +151,10 @@
   border-radius: 50%;
   border: 1px solid rgb(255 255 255 / 24%);
   font-size: 16px;
+  color: inherit;
+  transition: background 0.2s, border-color 0.2s;
 }
+.login-3 .sso a:hover { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 50%); }
 
 /* Links */
 .login-3 .form form > a { font-size: 14px; margin-top: 10px; color: var(--muted); }
@@ -148,7 +165,7 @@
 
 /* Medium screens (Tablet) */
 @media (max-width: 1023px) {
-  .login-3 .card { width: 520px; height: 400px; }
+  .login-3 .card { width: 580px; height: 460px; }
   .login-3 .hero,
   .login-3 .form { width: 60%; }
   .login-3 .card-bg { width: 60%; }
@@ -181,11 +198,17 @@
     width: 100%;
     height: auto;
     translate: 0 0;
-    opacity: 1 !important;
-    visibility: visible !important;
     padding: 16px 12px;
   }
 
+  .login-3 .form.signup,
+  .login-3 .form.signin,
+  .login-3 .hero.signin,
+  .login-3 .hero.signup { left: 0; translate: 0 0; }
+  .login-3 .hero:not(.active),
+  .login-3 .form:not(.active) { display: none; }
+  .login-3 .card-bg { display: none; }
+  .login-3 .hero.active { background: var(--gradient); border-radius: 12px 12px 0 0; padding: 28px 20px; }
   .login-3 .hero { gap: 12px; }
   .login-3 .form { padding: 16px; gap: 12px; }
   .login-3 .form button { width: 100%; }

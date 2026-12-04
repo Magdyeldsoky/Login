@@ -1,9 +1,9 @@
 {
-  "name": "my-project",
+  "name": "login",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
-  "homepage": "https://magdyelsoky.github.io/Login/",
+  "homepage": "https://magdyeldsoky.github.io/Login/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
